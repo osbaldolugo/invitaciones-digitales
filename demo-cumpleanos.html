@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateo cumple 5 — Demo</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --bg:#fff7e8; --card:#ffffff; --ink:#33302a; --accent:#e8590c; --accent2:#1c7ed6; --soft:#ffe8cc; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:480px; margin:0 auto; padding:0 18px 48px; }
+  .demo-badge { position:fixed; top:12px; right:12px; z-index:60; background:var(--accent); color:#fff;
+    font-size:12px; font-weight:700; letter-spacing:.12em; padding:6px 12px; border-radius:999px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  /* Portada */
+  #cover { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:32px; background:linear-gradient(160deg,#ffb703,#fb8500); color:#ffffff;
+    transition:opacity .6s ease, visibility .6s; }
+  #cover.hidden { opacity:0; visibility:hidden; }
+  #cover .kicker { letter-spacing:.35em; text-transform:uppercase; font-size:13px; opacity:.85; }
+  #cover h1 { font-family:'Segoe UI',system-ui,sans-serif; font-size:52px; line-height:1.1; margin:18px 0 10px; }
+  #cover p { font-size:17px; opacity:.92; }
+  #openBtn { margin-top:34px; background:#fff; color:#e8590c; border:none; cursor:pointer;
+    font-size:17px; font-weight:700; padding:15px 38px; border-radius:999px;
+    box-shadow:0 10px 26px rgba(0,0,0,.28); animation:pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+  .deco { font-size:44px; letter-spacing:10px; margin-bottom:8px; }
+  /* Secciones */
+  section { background:var(--card); border-radius:24px; padding:30px 24px; margin-top:22px;
+    text-align:center; box-shadow:0 8px 28px rgba(0,0,0,.08); }
+  .hero { margin-top:26px; padding-top:40px; background:linear-gradient(160deg,#4dabf7,#1c7ed6); color:#ffffff; }
+  .hero .kicker { letter-spacing:.32em; text-transform:uppercase; font-size:12px; opacity:.85; }
+  .hero h2 { font-family:'Segoe UI',system-ui,sans-serif; font-size:44px; line-height:1.12; margin:14px 0 8px; }
+  .hero .sub { font-size:17px; opacity:.94; }
+  h3 { font-family:'Segoe UI',system-ui,sans-serif; font-size:26px; color:var(--accent); margin-bottom:14px; }
+  .big-date { font-size:21px; font-weight:700; line-height:1.5; }
+  .place { font-size:17px; line-height:1.55; margin-top:8px; }
+  .btn { display:inline-block; margin-top:20px; background:var(--accent); color:#fff; text-decoration:none;
+    font-weight:700; font-size:16px; padding:14px 30px; border-radius:999px; border:none; cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.18); }
+  .btn.alt { background:var(--accent2); }
+  /* Cuenta regresiva */
+  .count { display:flex; gap:10px; justify-content:center; margin-top:6px; }
+  .count div { background:var(--soft); border-radius:16px; min-width:68px; padding:14px 6px; }
+  .count b { display:block; font-size:28px; color:var(--accent); }
+  .count span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+  /* Itinerario */
+  .itin { text-align:left; max-width:320px; margin:0 auto; }
+  .itin li { list-style:none; display:flex; gap:16px; padding:11px 0; border-bottom:1px dashed var(--soft); font-size:16px; }
+  .itin li:last-child { border-bottom:none; }
+  .itin b { color:var(--accent); min-width:74px; }
+  /* Formulario RSVP */
+  label { display:block; text-align:left; font-weight:700; font-size:15px; margin:16px 0 7px; }
+  input, select { width:100%; font-size:17px; padding:14px; border:2px solid var(--soft);
+    border-radius:14px; background:#fff; color:var(--ink); }
+  input:focus, select:focus { outline:none; border-color:var(--accent); }
+  #rsvpMsg { display:none; margin-top:20px; background:var(--soft); border-radius:16px;
+    padding:18px; font-size:16px; line-height:1.55; text-align:left; white-space:pre-wrap; }
+  .note { font-size:14px; opacity:.75; margin-top:14px; line-height:1.5; }
+  footer { text-align:center; margin-top:30px; font-size:14px; opacity:.7; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="demo-badge">DEMO</div>
+
+<div id="cover">
+  <div class="deco">🎈🎂🎈</div>
+  <div class="kicker">¡Estás invitado!</div>
+  <h1>Mateo<br>cumple 5</h1>
+  <p>Una fiesta llena de juegos y pastel</p>
+  <button id="openBtn" onclick="document.getElementById('cover').classList.add('hidden')">Abrir invitación</button>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="deco">🎈🎂🎈</div>
+    <div class="kicker">¡Estás invitado!</div>
+    <h2>¡Mateo cumple 5 años!</h2>
+    <p class="sub">Acompáñanos a celebrar su cumpleaños con mucha diversión.</p>
+  </section>
+
+  <section>
+    <h3>¿Cuándo y dónde?</h3>
+    <p class="big-date">Sábado 17 de abril de 2027<br>4:00 p.m.</p>
+    <p class="place"><b>Salón de fiestas Arcoíris</b><br>Av. Ejemplo 123, San Juan del Río, Qro.</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=San+Juan+del+R%C3%ADo+Quer%C3%A9taro" target="_blank" rel="noopener">Ver ubicación en el mapa</a>
+  </section>
+
+  <section>
+    <h3>Faltan…</h3>
+    <div class="count">
+      <div><b id="cd-d">–</b><span>Días</span></div>
+      <div><b id="cd-h">–</b><span>Horas</span></div>
+      <div><b id="cd-m">–</b><span>Min</span></div>
+      <div><b id="cd-s">–</b><span>Seg</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Itinerario</h3>
+    <ul class="itin"><li><b>4:00 p.m.</b><span>Llegada y juegos</span></li><li><b>5:00 p.m.</b><span>Show infantil</span></li><li><b>6:00 p.m.</b><span>Pastel y piñata</span></li><li><b>7:00 p.m.</b><span>Merienda y despedida</span></li></ul>
+  </section>
+
+  <section>
+    <h3>Vestimenta</h3>
+    <p class="place">Ropa cómoda para jugar. ¡Los niños pueden venir disfrazados de su personaje favorito!</p>
+  </section>
+
+  <section>
+    <h3>Regalos</h3>
+    <p class="place">Tu presencia es lo más importante; si además deseas tener un detalle con Mateo, será recibido con mucho cariño.</p>
+  </section>
+
+  <section>
+    <h3>Confirma tu asistencia</h3>
+    <p class="place">Por favor confirma antes del 10 de abril.</p>
+    <label for="familia">Nombre de la familia</label>
+    <input id="familia" type="text" placeholder="Ej. Familia Lugo González" autocomplete="off">
+    <label for="personas">¿Cuántas personas asisten?</label>
+    <select id="personas">
+      <option value="">Elige…</option>
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+    </select>
+    <button class="btn alt" onclick="confirmar()">Confirmar asistencia</button>
+    <div id="rsvpMsg"></div>
+    <p class="note">En la invitación real, este botón abre WhatsApp con el mensaje ya armado para enviarlo al anfitrión.</p>
+  </section>
+
+  <footer>¡Te esperamos para celebrar!<br>Invitación de demostración con datos ficticios.</footer>
+</div>
+
+<script>
+  var target = new Date("2027-04-17T16:00:00-06:00").getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h;
+    document.getElementById('cd-m').textContent = m;
+    document.getElementById('cd-s').textContent = s;
+  }
+  tick(); setInterval(tick, 1000);
+
+  function confirmar() {
+    var fam = document.getElementById('familia').value.trim();
+    var per = document.getElementById('personas').value;
+    var box = document.getElementById('rsvpMsg');
+    box.style.display = 'block';
+    if (!fam || !per) {
+      box.textContent = 'Por favor escribe el nombre de la familia y cuántas personas asisten.';
+      return;
+    }
+    var noun = per === '1' ? 'persona' : 'personas';
+    box.textContent = 'Así se vería el mensaje de WhatsApp:\n\n' +
+      '¡Hola! La ' + fam + ' confirma su asistencia al cumpleaños de Mateo el sábado 17 de abril de 2027, con ' +
+      per + ' ' + noun + '. ¡Ahí nos vemos!';
+  }
+</script>
+</body>
+</html>
